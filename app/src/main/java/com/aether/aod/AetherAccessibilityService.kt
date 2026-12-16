@@ -17,7 +17,7 @@ class AetherAccessibilityService : AccessibilityService() {
         fun lockNow(): Boolean {
             val s = instance ?: return false
             if (Build.VERSION.SDK_INT < 28) return false
-            return s.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+            return s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
         }
     }
 }
