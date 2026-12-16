@@ -76,7 +76,7 @@ class AodActivity : ComponentActivity(), SensorEventListener {
             Orient.AUTO -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
         if (!preview) AodState.showing = true
-        try { getSystemService(android.app.NotificationManager::class.java).cancel(2) } catch (_: Exception) {}
+        try { getSystemService(android.app.NotificationManager::class.java).cancel(2) } catch (e: Exception) {}
         sm = getSystemService(SensorManager::class.java)
         battery.value = batteryInfo(this)
         ContextCompat.registerReceiver(this, finishRx, IntentFilter(ScreenStateReceiver.ACTION_FINISH), ContextCompat.RECEIVER_NOT_EXPORTED)

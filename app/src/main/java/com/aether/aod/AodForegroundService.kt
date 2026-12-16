@@ -53,7 +53,7 @@ class AodForegroundService : Service() {
         }
     }
     private fun armPickup() {
-        try { pickup?.let { getSystemService(SensorManager::class.java).requestTriggerSensor(pickupListener, it) } } catch (_: Exception) {}
+        try { pickup?.let { getSystemService(SensorManager::class.java).requestTriggerSensor(pickupListener, it) } } catch (e: Exception) {}
     }
 
     private val accel = object : SensorEventListener {
@@ -77,7 +77,7 @@ class AodForegroundService : Service() {
             val pi = PendingIntent.getForegroundService(this, 3, Intent(this, AodForegroundService::class.java),
                 PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE)
             getSystemService(AlarmManager::class.java).set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 1500, pi)
-        } catch (_: Exception) {}
+        } catch (e: Exception) {}
         super.onTaskRemoved(rootIntent)
     }
 
@@ -139,10 +139,9 @@ class AodForegroundService : Service() {
                     .putExtra("duration", duration).putExtra("glow", glow)
                 // Briefly wake the screen so the launch is allowed on strict OEM ROMs (ColorOS etc.)
                 try {
-                    @Suppress("DEPRECATION")
                     pm.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "aether:launch").acquire(3000)
-                } catch (_: Exception) {}
-                try { startActivity(i) } catch (_: Exception) {}
+                } catch (e: Exception) {}
+                try { startActivity(i) } catch (e: Exception) {}
                 // Fallback: full-screen-intent notification (works on locked/blank screens)
                 try {
                     val pi = PendingIntent.getActivity(this, 2, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -156,7 +155,7 @@ class AodForegroundService : Service() {
                         .setAutoCancel(true)
                         .build()
                     getSystemService(NotificationManager::class.java).notify(2, nt)
-                } catch (_: Exception) {}
+                } catch (e: Exception) {}
             }
         }, 300)
     }
@@ -176,7 +175,7 @@ class AodForegroundService : Service() {
     private fun stopRaise() {
         if (!raiseOn) return
         getSystemService(SensorManager::class.java).unregisterListener(accel)
-        try { pickup?.let { getSystemService(SensorManager::class.java).cancelTriggerSensor(pickupListener, it) } } catch (_: Exception) {}
+        try { pickup?.let { getSystemService(SensorManager::class.java).cancelTriggerSensor(pickupListener, it) } } catch (e: Exception) {}
         wake?.release(); wake = null; raiseOn = false
     }
 }
